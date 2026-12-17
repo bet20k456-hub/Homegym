@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeGym — Treino em casa</title>
+<meta name="description" content="HomeGym: treino em casa com plano da semana, vídeos, comunidade e Premium.">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="/manifest.json">
+<style>
+:root{--bg:#0b1220;--card:#151f33;--text:#f3f4f6;--muted:#9ca3af;--lime:#a3e635;--lime2:#65a30d;--border:#26334d}
+body[data-theme="roxo"]{--bg:#1b1030;--card:#2a1b47;--lime:#c084fc;--lime2:#9333ea}
+body[data-theme="azul"]{--bg:#071c2c;--card:#0d2f47;--lime:#38bdf8;--lime2:#0284c7}
+body[data-theme="rosa"]{--bg:#2b0f1e;--card:#43182f;--lime:#fb7185;--lime2:#e11d48}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--lime)}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--lime);color:#111827}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+button.small{padding:7px 11px;font-size:14px}input,select,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:#0f172a;color:var(--text);margin:5px 0 12px}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo{font-size:34px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--lime)}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.muted{color:var(--muted)}.badge{display:inline-block;background:var(--lime);color:#111827;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900}
+.badge.pro{background:#facc15}.badge.owner{background:#f59e0b}
+.avatar{width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto}
+.shape-circle{border-radius:50%}.shape-square{border-radius:14px}.shape-arch{border-radius:28px 28px 12px 12px}
+.shape-hexagon{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.shape-star{clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)}
+.shape-heart{clip-path:path('M27 50 C5 35 2 18 12 8 C20 0 27 6 27 12 C27 6 34 0 42 8 C52 18 49 35 27 50 Z')}
+.shape-shield{clip-path:polygon(50% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%)}
+.shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.daybtn{border:1px solid var(--border);background:transparent;color:var(--text);padding:10px 6px}
+.daybtn.on{background:var(--lime);color:#111827}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.ad{border:1px dashed #475569;border-radius:16px;padding:16px;text-align:center;color:var(--muted);margin:16px 0;background:#0f172a}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:10px}
+.fab button{width:58px;height:58px;border-radius:50%;font-size:24px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.dot{position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;border-radius:50%;min-width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center;padding:2px}
+.panel{position:fixed;right:12px;bottom:86px;width:min(390px,calc(100vw - 24px));max-height:72vh;overflow:auto;z-index:41;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.msg{padding:9px 12px;border-radius:16px;margin:7px 0;max-width:85%;background:#0f172a}.msg.mine{margin-left:auto;background:var(--lime2);color:#fff}
+.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.hidden{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#111827;color:#fff;border:1px solid var(--border);padding:12px 16px;border-radius:14px;z-index:60;max-width:92vw;text-align:center}
+.qr{width:240px;max-width:80vw;background:#fff;padding:10px;border-radius:16px}
+h1{font-size:42px;line-height:1.05;margin:8px 0}h2{margin-top:0}
+@media(max-width:640px){.logo{font-size:28px}h1{font-size:34px}.nav button{padding:8px 10px}}
+</style></head><body>
+<header class="topbar"><div class="wrap">
+  <div class="logo">Home<span>Gym</span></div>
+  <nav class="nav">
+    <button class="ghost small" onclick="go('inicio')">Início</button>
+    <button class="ghost small" onclick="go('treino')">Treino</button>
+    <button class="ghost small" onclick="go('comunidade')">Comunidade</button>
+    <button class="ghost small" onclick="go('premium')">Premium</button>
+    <span id="navUser"></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="card row"><div class="grow"><strong>📱 Quer o HomeGym no celular?</strong><div class="muted">Baixe/instale na tela inicial ou use só o site, você escolhe.</div></div>
+  <button onclick="installApp()">⬇ Baixar o app</button></div>
+
+  <section id="sec-inicio">
+    <h1>Treine em casa,<br>do seu jeito. 💪</h1>
+    <p class="muted">Escolha objetivo, nível, tempo e os dias livres da semana. O HomeGym monta seu plano, mostra vídeo de cada exercício e guarda sua ofensiva.</p>
+    <div id="authBox"></div>
+    <div id="homeBox"></div>
+  </section>
+
+  <section id="sec-treino" class="hidden">
+    <div class="card"><h2>Montar meu plano</h2>
+      <label>Objetivo</label><select id="goal">
+        <option value="forca">Ganhar força / peito</option><option value="abdomen">Definir abdômen</option>
+        <option value="pernas">Pernas</option><option value="emagrecer">Emagrecer</option><option value="corpo">Corpo todo</option></select>
+      <label>Nível</label><select id="level"><option value="iniciante">Iniciante</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select>
+      <label>Tempo por treino (minutos)</label><input id="minutes" type="number" min="10" max="60" value="20">
+      <label>Dias que você quer treinar (liberdade total)</label><div class="days" id="days"></div>
+      <p><button onclick="savePlan()">Salvar plano</button></p>
+    </div>
+    <div id="todayBox"></div>
+    <div class="card"><h2>Biblioteca de exercícios</h2>
+      <input id="search" placeholder="🔎 Pesquisa rápida: flexão, prancha, agachamento..." oninput="renderExercises()">
+      <div id="exercises" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="sec-comunidade" class="hidden">
+    <div class="card"><h2>Comunidade</h2><p class="muted">Procure pessoas, peça amizade e converse no chat. Quem é Premium tem selo ★ PRO.</p>
+    <input id="commSearch" placeholder="Buscar por nome, cidade ou objetivo..." oninput="loadCommunity()">
+    <div id="community"></div></div>
+  </section>
+
+  <section id="sec-premium" class="hidden">
+    <div class="card"><h2>HomeGym Premium ★</h2>
+      <p><strong style="font-size:30px">R$ 14,90</strong> <span class="muted">/mês no Pix</span></p>
+      <ul><li>Sem anúncios</li><li>Histórico completo e ofensiva salva</li><li>Temas de cor do app</li>
+      <li>Formas exclusivas de foto: hexágono, estrela, coração, escudo e diamante</li>
+      <li>Selo ★ PRO do lado do nome</li><li>Treinos extras</li></ul>
+      <div id="premiumBox"></div>
+    </div>
+  </section>
+
+  <section id="sec-perfil" class="hidden"><div class="card"><h2>Meu perfil</h2><div id="profileBox"></div></div></section>
+  <section id="sec-dono" class="hidden"><div class="card"><h2>👑 Painel do dono</h2><div id="ownerBox"></div></div></section>
+
+  <div id="ads"></div>
+  <div class="card row"><div class="grow"><strong>HomeGym</strong><div class="muted">Treino em casa, sem equipamento e sem academia.</div></div>
+  <button class="ghost" onclick="installApp()">⬇ Baixar o app</button></div>
+</main>
+
+<div class="fab">
+  <button onclick="togglePanel('avisos')" title="Notificações">🔔<span class="dot hidden" id="bellDot"></span></button>
+  <button onclick="togglePanel('chat')" title="Chat">💬<span class="dot hidden" id="chatDot"></span></button>
+</div>
+<div id="panel" class="panel hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem('hg_token')||'', me=null, inbox=null, chatWith=null, deferredInstall=null;
+const DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const EXERCISES=[
+ ['Flexão normal','Peito','4 séries até perto da falha','Mãos na largura dos ombros, corpo reto, desce e sobe.'],
+ ['Flexão inclinada','Peito','3 séries','Mãos numa cadeira, mais fácil que a normal.'],
+ ['Flexão diamante','Peito/Tríceps','3 séries','Mãos juntas formando um diamante.'],
+ ['Prancha','Abdômen','3x 40-60s','Antebraços no chão, corpo reto, aperta a barriga.'],
+ ['Elevação de pernas','Abdômen','3x 12-15','Deitado, sobe as pernas sem tirar a lombar do chão.'],
+ ['Abdominal bicicleta','Abdômen','3x 20','Cotovelo no joelho contrário, alternando.'],
+ ['Mountain climber','Cardio','3x 30s','Posição de flexão, joelhos alternando rápido.'],
+ ['Agachamento','Pernas','4x 15-20','Desce como se fosse sentar numa cadeira.'],
+ ['Afundo alternado','Pernas','3x 10 por perna','Passo à frente, joelho de trás quase no chão.'],
+ ['Remada com mochila','Costas','4x 12','Mochila com livros, puxa até a barriga.'],
+ ['Ponte de glúteo','Glúteo','3x 15','Sobe o quadril apertando o glúteo.'],
+ ['Flexão lenta','Peito','4 séries','Desce em 3 segundos, sobe normal.'],
+ ['Prancha lateral','Abdômen','2x 30s por lado','Apoio num antebraço, corpo alinhado.'],
+ ['Polichinelo','Cardio','3x 40s','Abre e fecha braços e pernas pulando.'],
+ ['Panturrilha em pé','Pernas','3x 20','Sobe na ponta dos pés devagar.'],
+ ['Superman','Costas','3x 12','Deitado de barriga, levanta braços e pernas.'],
+ ['Agachamento búlgaro','Pernas Premium','3x 10 por perna','Pé de trás numa cadeira.'],
+ ['Flexão arqueiro','Peito Premium','3x 8 por lado','Um braço estica pro lado, o outro flexiona.']];
+const AVATARS=['🦸','🦸‍♀️','🏋️','🏋️‍♀️','🧢','🎧','😎','🦁','🐺','🦊','🐼','🤖'];
+function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),4200)}
+async function api(action,opts={}){const r=await fetch('/api?action='+action,{method:opts.method||'GET',
+ headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
+ body:opts.body?JSON.stringify(opts.body):undefined});const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(d.error||'Algo deu errado.');return d}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function avatarHtml(u){return `<span class="avatar shape-${esc(u.avatar_shape||'circle')}" style="background:${esc(u.avatar_color||'#a3e635')}">${esc(u.avatar||'🦸')}</span>`}
+function badges(u){return `${u.owner?'<span class="badge owner">👑 DONO</span> ':''}${u.premium?'<span class="badge pro">★ PRO</span>':''}`}
+function go(sec){['inicio','treino','comunidade','premium','perfil','dono'].forEach(s=>$('sec-'+s).classList.toggle('hidden',s!==sec));
+ if(sec==='comunidade')loadCommunity(); if(sec==='dono')loadOwner(); window.scrollTo({top:0,behavior:'smooth'})}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+async function installApp(){if(deferredInstall){deferredInstall.prompt();return}
+ toast('No Android: toque nos três pontinhos do Chrome e em “Adicionar à tela inicial”. No iPhone: Compartilhar > “Adicionar à Tela de Início”.')}
+function renderAuth(){
+ $('navUser').innerHTML=me?`<button class="ghost small" onclick="go('perfil')">${esc(me.avatar)} ${esc(me.name.split(' ')[0])}</button>
+ ${me.owner?'<button class="small" onclick="go(\'dono\')">👑 Dono</button>':''}
+ <button class="ghost small" onclick="logout()">Sair</button>`:'';
+ document.body.dataset.theme=me?.theme||'dark';
+ $('ads').innerHTML=me&&me.premium?'':`<div class="ad">📣 Anúncio (exemplo)<br><strong>Assine o Premium e remova os anúncios</strong><br><button class="small" onclick="go('premium')">Ver Premium ★</button></div>`;
+ if(!me){$('authBox').innerHTML=`<div class="card"><h2>Entrar ou criar conta</h2>
+  <label>Nome (só pra criar conta)</label><input id="aName" placeholder="Seu nome">
+  <label>E-mail</label><input id="aEmail" type="email" placeholder="voce@email.com">
+  <label>Senha</label><input id="aPass" type="password" placeholder="Pelo menos 6 caracteres">
+  <div class="row"><button onclick="auth('register')">Criar conta</button><button class="ghost" onclick="auth('login')">Já tenho conta, entrar</button></div></div>`;
+  $('homeBox').innerHTML='';return}
+ $('authBox').innerHTML='';
+ $('homeBox').innerHTML=`<div class="card"><div class="row">${avatarHtml(me)}<div class="grow">
+  <strong style="font-size:22px">Olá, ${esc(me.name)}!</strong> ${badges(me)}
+  <div class="muted">${esc(me.phrase||'Bora treinar hoje?')}</div></div></div>
+  <p>🔥 Ofensiva: <strong id="streak">…</strong> dia(s) &nbsp;•&nbsp; Treinos registrados: <strong id="totalW">…</strong></p>
+  <button onclick="go('treino')">Ver treino de hoje</button></div>`;
+ fillPlan();renderProfile();renderPremium();renderToday();
+}
+async function auth(kind){try{const d=await api(kind,{method:'POST',body:{name:$('aName').value,email:$('aEmail').value,password:$('aPass').value}});
+ token=d.token;localStorage.setItem('hg_token',token);me=d.user;toast(kind==='register'?'Conta criada! Bem-vindo(a) 💪':'Bom te ver de novo!');await refresh()}catch(e){toast(e.message)}}
+function logout(){token='';me=null;localStorage.removeItem('hg_token');renderAuth();go('inicio')}
+async function refresh(){try{const d=await api('me');me=d.user;renderAuth();
+ if(me){$('streak').textContent=d.streak;$('totalW').textContent=d.total;await loadInbox()}}catch(e){toast(e.message)}}
+let chosenDays=new Set([1,3,5]);
+function fillPlan(){if(!me)return;$('goal').value=me.goal;$('level').value=me.level;$('minutes').value=me.minutes;
+ chosenDays=new Set(String(me.days||'1,3,5').split(',').map(Number));renderDays()}
+function renderDays(){$('days').innerHTML=DAYS.map((d,i)=>`<button class="daybtn ${chosenDays.has(i)?'on':''}" onclick="toggleDay(${i})">${d}<br><small>${chosenDays.has(i)?'treina':'folga'}</small></button>`).join('')}
+function toggleDay(i){chosenDays.has(i)?chosenDays.delete(i):chosenDays.add(i);if(!chosenDays.size)chosenDays.add(i);renderDays()}
+async function savePlan(){if(!me)return toast('Crie sua conta primeiro.');
+ try{const d=await api('savePlan',{method:'POST',body:{goal:$('goal').value,level:$('level').value,minutes:$('minutes').value,days:[...chosenDays].join(',')}});
+ me=d.user;toast('Plano salvo! ✅');renderToday()}catch(e){toast(e.message)}}
+function todayExercises(){const goal=me?.goal||'forca';
+ const map={forca:[0,1,2,3,4],abdomen:[3,4,5,6,12],pernas:[7,8,10,14],emagrecer:[13,6,7,0,3],corpo:[0,7,9,3,10]};
+ return (map[goal]||map.forca).map(i=>EXERCISES[i])}
+function exCard(e){const q=encodeURIComponent('como fazer '+e[0]+' exercício em casa');
+ return `<div class="card" style="margin:0"><strong>${esc(e[0])}</strong> <span class="badge">${esc(e[1])}</span>
+ <div class="muted">${esc(e[2])}</div><p>${esc(e[3])}</p>
+ <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener"><button class="small">▶ Ver vídeo — como fazer</button></a></div>`}
+function renderExercises(){const q=($('search').value||'').toLowerCase();
+ $('exercises').innerHTML=EXERCISES.filter(e=>(e[0]+e[1]).toLowerCase().includes(q)).map(exCard).join('')||'<p class="muted">Nada encontrado.</p>'}
+function renderToday(){const dow=new Date().getDay();const isDay=me&&String(me.days).split(',').map(Number).includes(dow);
+ $('todayBox').innerHTML=`<div class="card"><h2>Treino de hoje (${DAYS[dow]})</h2>
+ ${!me?'<p class="muted">Crie sua conta para montar seu plano.</p>':isDay?
+ `<div class="grid">${todayExercises().map(exCard).join('')}</div>
+  <p>Descansa 60 a 90 segundos entre as séries. Terminou?</p>
+  <button onclick="completeWorkout()">✅ Fiz o treino de hoje</button>`
+ :'<p>Hoje é dia de descanso no seu plano. 🌙 Recuperação também é treino — sua ofensiva não apaga em dia de folga planejado.</p>'}
+ </div>`;renderExercises()}
+async function completeWorkout(){try{const d=await api('completeWorkout',{method:'POST',body:{title:'Treino de '+DAYS[new Date().getDay()]}});
+ toast(`Treino registrado! 🔥 Ofensiva: ${d.streak} dia(s)`);await refresh()}catch(e){toast(e.message)}}
+function renderProfile(){if(!me){$('profileBox').innerHTML='<p class="muted">Faça login primeiro.</p>';return}
+ $('profileBox').innerHTML=`<div class="row">${avatarHtml(me)}<div><strong>${esc(me.name)}</strong> ${badges(me)}<div class="muted">${esc(me.email)}</div></div></div>
+ <label>Nome</label><input id="pName" value="${esc(me.name)}">
+ <label>Cidade</label><input id="pCity" value="${esc(me.city||'')}">
+ <label>Frase</label><input id="pPhrase" value="${esc(me.phrase||'')}" placeholder="Ex.: Foco no peito e na barriga!">
+ <label>Bonequinho</label><div>${AVATARS.map(a=>`<button class="ghost small" onclick="pickAvatar('${a}')">${a}</button>`).join(' ')}</div>
+ <label>Cor do avatar</label><input id="pColor" type="color" value="${esc(me.avatar_color||'#a3e635')}" style="height:48px">
+ <label>Forma da foto ${me.premium?'':'<span class="muted">(hexágono, estrela, coração, escudo e diamante são Premium)</span>'}</label>
+ <select id="pShape">${['circle','square','arch','hexagon','star','heart','shield','diamond'].map(s=>`<option ${me.avatar_shape===s?'selected':''} value="${s}">${s}</option>`).join('')}</select>
+ <label>Tema de cor do app ${me.premium?'':'<span class="muted">(Premium)</span>'}</label>
+ <select id="pTheme">${['dark','roxo','azul','rosa'].map(s=>`<option ${me.theme===s?'selected':''} value="${s}">${s}</option>`).join('')}</select>
+ <p class="muted">Foto própria: nesta versão pública o perfil usa bonequinhos/iniciais para não guardar imagem pessoal no servidor.</p>
+ <button onclick="saveProfile()">Salvar perfil</button>`}
+let pickedAvatar=null;function pickAvatar(a){pickedAvatar=a;toast('Bonequinho escolhido: '+a)}
+async function saveProfile(){try{const d=await api('updateProfile',{method:'POST',body:{name:$('pName').value,city:$('pCity').value,
+ phrase:$('pPhrase').value,avatar:pickedAvatar||me.avatar,avatar_color:$('pColor').value,avatar_shape:$('pShape').value,theme:$('pTheme').value}});
+ me=d.user;toast('Perfil salvo! ✅');renderAuth()}catch(e){toast(e.message)}}
+async function loadCommunity(){if(!me){$('community').innerHTML='<p class="muted">Faça login para ver a comunidade.</p>';return}
+ try{const d=await api('community&q='+encodeURIComponent($('commSearch').value||''));
+ $('community').innerHTML=d.users.length?d.users.map(u=>`<div class="card row" style="margin:10px 0">${avatarHtml(u)}
+  <div class="grow"><strong>${esc(u.name)}</strong> ${badges(u)}<div class="muted">${esc(u.city||'')} • 🔥 ${u.streak} dia(s) • ${esc(u.goal)}</div></div>
+  ${u.friend?`<button class="small" onclick="openChat(${u.id},'${esc(u.name)}')">💬 Conversar</button>`
+   :u.requested?'<span class="muted">Pedido enviado</span>'
+   :`<button class="small" onclick="friendRequest(${u.id})">Pedir amizade</button>`}</div>`).join('')
+ :'<p class="muted">Ninguém por aqui ainda. Convide alguém com o link do HomeGym!</p>'}catch(e){toast(e.message)}}
+async function friendRequest(id){try{await api('friendRequest',{method:'POST',body:{to_id:id}});toast('Pedido enviado!');loadCommunity()}catch(e){toast(e.message)}}
+async function loadInbox(){if(!me)return;try{inbox=await api('inbox');
+ const unreadN=inbox.notifications.filter(n=>!n.read_at).length+inbox.requests.length;
+ const unreadM=inbox.unread_messages.reduce((a,r)=>a+r.n,0);
+ $('bellDot').textContent=unreadN;$('bellDot').classList.toggle('hidden',!unreadN);
+ $('chatDot').textContent=unreadM;$('chatDot').classList.toggle('hidden',!unreadM)}catch{}}
+async function togglePanel(kind){const p=$('panel');
+ if(!p.classList.contains('hidden')&&p.dataset.kind===kind){p.classList.add('hidden');return}
+ if(!me){toast('Faça login para usar chat e notificações.');return}
+ await loadInbox();p.dataset.kind=kind;p.classList.remove('hidden');
+ if(kind==='avisos'){p.innerHTML=`<h3>🔔 Notificações</h3>
+  ${inbox.requests.map(r=>`<div class="card" style="margin:8px 0"><strong>${esc(r.name)}</strong> ${badges(r)} quer ser seu amigo(a)
+   <p><button class="small" onclick="respond(${r.id},true)">Aceitar</button>
+   <button class="ghost small" onclick="respond(${r.id},false)">Recusar</button></p></div>`).join('')}
+  ${inbox.notifications.map(n=>`<p>${n.read_at?'':'🆕 '}${esc(n.text)}<br><small class="muted">${new Date(n.created_at).toLocaleString('pt-BR')}</small></p>`).join('')||'<p class="muted">Nenhuma notificação.</p>'}
+  <button class="ghost small" onclick="markRead()">Marcar tudo como lido</button>`}
+ else{p.innerHTML=`<h3>💬 Conversas</h3>${inbox.friends.length?inbox.friends.map(f=>`<div class="row card" style="margin:8px 0">${avatarHtml(f)}
+  <div class="grow"><strong>${esc(f.name)}</strong> ${badges(f)}</div>
+  <button class="small" onclick="openChat(${f.id},'${esc(f.name)}')">Abrir</button></div>`).join('')
+  :'<p class="muted">Você ainda não tem amigos aqui. Peça amizade na Comunidade!</p>'}`}}
+async function respond(id,accept){try{await api('friendRespond',{method:'POST',body:{request_id:id,accept}});
+ toast(accept?'Amizade aceita! 🎉':'Pedido recusado.');await loadInbox();togglePanel('avisos');togglePanel('avisos')}catch(e){toast(e.message)}}
+async function markRead(){await api('markNotificationsRead',{method:'POST',body:{}});await loadInbox();togglePanel('avisos');togglePanel('avisos')}
+async function openChat(id,name){chatWith={id,name};const p=$('panel');p.classList.remove('hidden');p.dataset.kind='chat';
+ try{const d=await api('messages&with_id='+id);
+ p.innerHTML=`<h3>💬 ${esc(name)}</h3><div id="msgs">${d.messages.map(m=>`<div class="msg ${m.from_id===me.id?'mine':''}">${esc(m.body)}</div>`).join('')||'<p class="muted">Diga oi! 👋</p>'}</div>
+ <div class="row"><input id="msgInput" placeholder="Mensagem..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Enviar</button></div>`;
+ await loadInbox()}catch(e){toast(e.message)}}
+async function sendMsg(){const v=$('msgInput').value.trim();if(!v||!chatWith)return;
+ try{await api('sendMessage',{method:'POST',body:{to_id:chatWith.id,body:v}});openChat(chatWith.id,chatWith.name)}catch(e){toast(e.message)}}
+function renderPremium(){$('premiumBox').innerHTML=!me?'<p class="muted">Crie sua conta para assinar.</p>'
+ :me.premium?`<p>✅ Você já é Premium${me.owner?' (dono 👑)':''}. Sem anúncios e tudo liberado!</p>`
+ :`<button onclick="checkout()">Assinar Premium no Pix — R$ 14,90</button><div id="payBox"></div>
+   <p class="muted">Quem paga vê o Mercado Pago, nunca o Pix pessoal do dono. Pagou, o Premium libera sozinho.</p>`}
+async function checkout(){try{$('payBox').innerHTML='<p>Gerando Pix…</p>';
+ const d=await api('createCheckout',{method:'POST',body:{}});
+ if(d.already_premium)return refresh();
+ $('payBox').innerHTML=`<p>Escaneie o QR Code ou copie o código Pix:</p>
+ ${d.qr_code_base64?`<img class="qr" alt="QR Code Pix" src="data:image/png;base64,${d.qr_code_base64}">`:''}
+ <textarea readonly rows="4">${esc(d.qr_code)}</textarea>
+ <button class="ghost small" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(d.qr_code)}');toast('Código Pix copiado!')">Copiar código Pix</button>
+ <p><button onclick="checkPay('${esc(d.payment_id)}')">Já paguei, conferir</button></p>`}catch(e){$('payBox').innerHTML='';toast(e.message)}}
+async function checkPay(id){try{const d=await api('checkPayment',{method:'POST',body:{payment_id:id}});
+ if(d.status==='approved'){me=d.user;toast('Premium liberado! ★ Obrigado!');renderAuth();go('premium')}
+ else toast('Ainda não caiu. Espera uns segundinhos e confere de novo.')}catch(e){toast(e.message)}}
+async function loadOwner(){if(!me?.owner){$('ownerBox').innerHTML='<p class="muted">Só o dono vê este painel.</p>';return}
+ try{const d=await api('ownerPanel');
+ $('ownerBox').innerHTML=`<p>👥 Contas: <strong>${d.users}</strong> • ★ Premium ativos: <strong>${d.premium}</strong><br>
+ 💰 Assinaturas pagas: <strong>${d.paid}</strong> • Recebido: <strong>R$ ${Number(d.revenue).toFixed(2).replace('.',',')}</strong><br>
+ Mercado Pago conectado: <strong>${d.mp_configured?'✅ sim':'❌ não — configure MP_ACCESS_TOKEN na Vercel'}</strong></p>
+ <h3>Liberar Premium manual (cortesia)</h3><input id="grantEmail" placeholder="e-mail da pessoa">
+ <button onclick="grant()">Liberar 30 dias</button>`}catch(e){toast(e.message)}}
+async function grant(){try{const d=await api('grantPremium',{method:'POST',body:{email:$('grantEmail').value}});
+ toast('Premium liberado para '+d.name)}catch(e){toast(e.message)}}
+renderDays();renderExercises();refresh();setInterval(loadInbox,30000);
+</script>
+</body></html>
